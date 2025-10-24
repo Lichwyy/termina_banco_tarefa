@@ -1,0 +1,44 @@
+CREATE TABLE Aluno(
+  id_aluno INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome VARCHAR(50) NOT NULL,
+  email VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Curso(
+  id_curso INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome VARCHAR(50) NOT NULL,
+  carga_horaria int NOT NULL,
+  ativo INT NOT NULL
+);
+
+CREATE TABLE Turma(
+  id_turma INTEGER PRIMARY KEY AUTOINCREMENT,
+  id_curso INTEGER NOT NULL,
+  periodo VARCHAR(15) NOT NULL,
+  sala VARCHAR(3) NOT NULL,
+  CONSTRAINT fk_curso
+    FOREIGN KEY (id_curso)
+    REFERENCES Curso(id_curso)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE
+);
+
+CREATE TABLE Matricula(
+  id_aluno INTEGER NOT NULL,
+  id_turma INTEGER NOT NULL, 
+  data_matricula TIMESTAMP NOT NULL,
+  status VARCHAR(10) NOT NULL,
+  PRIMARY KEY(id_aluno, id_turma),
+  CONSTRAINT fk_aluno
+    FOREIGN KEY (id_aluno, id_turma)
+    REFERENCES Aluno(id_aluno)
+    REFERENCES Turma(id_turma)
+    ON DELETE RESTRICT,
+  
+  CONSTRAINT fk_turma
+    FOREIGN KEY (id_turma)
+    REFERENCES Turma(id_turma)
+    ON DELETE CASCADE
+);
+
+
